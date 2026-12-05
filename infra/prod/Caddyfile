@@ -27,6 +27,7 @@
 
 auth.{$TENANTRY_BASE_DOMAIN} {
 	import site
+	header X-Robots-Tag noindex
 	# Keycloak's master realm and its admin console are for operators only. The stack's own containers
 	# reach them over the Docker network; an operator adds their IP to TENANTRY_OPERATOR_IPS.
 	# Customers' realm consoles (/admin/<realm>/console, ADR-0026) stay public.
@@ -39,9 +40,30 @@ auth.{$TENANTRY_BASE_DOMAIN} {
 }
 
 # The base domain serves the welcome page and signup from the web app.
+# Search: the welcome page is the only page to index. Every host shares the web app's HTML, so the rest is noindex.
 {$TENANTRY_BASE_DOMAIN} {
 	import site
 	import app
+	@noindex not path / /robots.txt /sitemap.xml
+	header @noindex X-Robots-Tag noindex
+	header / Link `<https://{$TENANTRY_BASE_DOMAIN}/>; rel="canonical"`
+	handle /robots.txt {
+		header Content-Type "text/plain; charset=utf-8"
+		respond `User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://{$TENANTRY_BASE_DOMAIN}/sitemap.xml
+` 200
+	}
+	handle /sitemap.xml {
+		header Content-Type "application/xml; charset=utf-8"
+		respond `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://{$TENANTRY_BASE_DOMAIN}/</loc></url>
+</urlset>
+` 200
+	}
 	handle /api/* {
 		reverse_proxy api:3000
 	}
@@ -53,6 +75,7 @@ auth.{$TENANTRY_BASE_DOMAIN} {
 *.portal.{$TENANTRY_BASE_DOMAIN} {
 	import site
 	import app
+	header X-Robots-Tag noindex
 	handle /api/* {
 		reverse_proxy api:3000
 	}
@@ -64,6 +87,7 @@ auth.{$TENANTRY_BASE_DOMAIN} {
 *.{$TENANTRY_BASE_DOMAIN} {
 	import site
 	import app
+	header X-Robots-Tag noindex
 	handle /api/* {
 		reverse_proxy api:3000
 	}

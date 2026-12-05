@@ -4,6 +4,10 @@ All notable changes to Tenantry. The format follows [Keep a Changelog](https://k
 
 ## [Unreleased]
 
+### Added
+
+- Search: the welcome page is the only page open to search engines, with a descriptive title and description, a canonical link and a `/sitemap.xml` that `/robots.txt` points to. Workspaces, the admin portal, Keycloak and every other page of the base domain are sent with `X-Robots-Tag: noindex`, since they all share the web app's HTML.
+
 ## [1.3.0] - 2026-11-20
 
 ### Added
