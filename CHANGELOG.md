@@ -4,6 +4,8 @@ All notable changes to Tenantry. The format follows [Keep a Changelog](https://k
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-05
+
 ### Added
 
 - Search: the welcome page is the only page open to search engines, with a descriptive title and description, a canonical link and a `/sitemap.xml` that `/robots.txt` points to. Workspaces, the admin portal, Keycloak and every other page of the base domain are sent with `X-Robots-Tag: noindex`, since they all share the web app's HTML.
@@ -208,7 +210,8 @@ The first public milestone: Standard tenants end to end.
 - The audit log names its targets (an email or a name).
 - Page breadcrumbs navigate within the app instead of reloading it.
 
-[Unreleased]: https://github.com/mfurqanwork/tenantry-keycloak-multitenancy/compare/v1.3.0...HEAD
+[Unreleased]: https://github.com/mfurqanwork/tenantry-keycloak-multitenancy/compare/v1.4.0...HEAD
+[1.4.0]: https://github.com/mfurqanwork/tenantry-keycloak-multitenancy/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/mfurqanwork/tenantry-keycloak-multitenancy/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/mfurqanwork/tenantry-keycloak-multitenancy/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/mfurqanwork/tenantry-keycloak-multitenancy/compare/v1.0.0...v1.1.0
